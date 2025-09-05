@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-lg border-0 rounded-4">
+    
+    <!-- Card Header -->
+    <div class="card-header text-white py-3 rounded-top-4"
+         style="background: linear-gradient(135deg, #667eea, #764ba2);">
+      <h4 class="mb-0 fw-bold text-center">
+        <i class="bi bi-clock-history me-2"></i> Recent Transactions
+      </h4>
+    </div>
+    
+    <!-- Card Body -->
+    <div class="card-body p-4">
+      <div class="table-responsive">
+        <table class="table align-middle table-hover mb-0">
+          <thead class="table-light">
+            <tr class="text-center">
+              <th>Date</th>
+              <th>Description</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cash in cash_list %}
+            <tr class="text-center">
+              <td>{{ cash.datetime }}</td>
+              <td>{{ cash.source }}</td>
+              <td><span class="badge bg-success px-3 py-2">Cash In</span></td>
+              <td class="fw-bold text-success">${{ cash.amount }}</td>
+              <td>
+                <div class="btn-group btn-group-sm" role="group">
+                  <a href="{% url 'editcash' cash.id %}" class="btn btn-outline-primary">Edit</a>
+                  <a href="{% url 'deletecash' cash.id %}" 
+                     class="btn btn-outline-danger"
+                     onclick="return confirm('Are you sure you want to delete this?');">Delete</a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+
+            {% for expense in expense_list %}
+            <tr class="text-center">
+              <td>{{ expense.datetime }}</td>
+              <td>{{ expense.description }}</td>
+              <td><span class="badge bg-danger px-3 py-2">Expense</span></td>
+              <td class="fw-bold text-danger">-${{ expense.amount }}</td>
+              <td>
+                <div class="btn-group btn-group-sm" role="group">
+                  <a href="{% url 'editexpence' expense.id %}" class="btn btn-outline-primary">Edit</a>
+                  <a href="{% url 'deleteexpence' expense.id %}" 
+                     class="btn btn-outline-danger"
+                     onclick="return confirm('Are you sure you want to delete this?');">Delete</a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

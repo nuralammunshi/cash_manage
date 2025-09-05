@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center mt-5">
+  <div class="card border-0 shadow-lg rounded-4" style="max-width: 600px; width: 100%; background: #f9fafc;">
+    
+    <!-- Card Header -->
+    <div class="card-header text-white text-center py-3 rounded-top-4" 
+         style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+      <h3 class="mb-0 fw-bold"><i class="bi bi-cash-coin me-2"></i> Add Cash</h3>
+    </div>
+
+    <!-- Card Body -->
+    <div class="card-body p-4">
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+          {{ form.as_div }}
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" 
+                  class="btn btn-lg fw-semibold text-white rounded-3 shadow-sm"
+                  style="background: linear-gradient(135deg, #667eea, #764ba2); border: none;">
+            Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

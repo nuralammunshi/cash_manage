@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-5 text-center fw-bold text-primary">
+    <i class="bi bi-person-circle me-2"></i> My Profile
+  </h2>
+
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+        <!-- Profile Header -->
+        <div class="card-header text-white text-center py-4"
+             style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+          <!-- Profile Picture -->
+          {% if request.user.profile_picture %}
+            <img src="{{ request.user.profile_picture.url }}" 
+                 alt="Profile Picture" 
+                 class="rounded-circle border border-3 border-white shadow-sm mb-3" 
+                 width="150" height="150">
+          {% else %}
+            <img src="{% static 'images/default_profile.png' %}" 
+                 alt="Profile Picture" 
+                 class="rounded-circle border border-3 border-white shadow-sm mb-3" 
+                 width="150" height="150">
+          {% endif %}
+
+          <h4 class="fw-bold mb-0">{{ request.user.get_full_name }}</h4>
+          <p class="text-light opacity-75 mb-0">@{{ request.user.username }}</p>
+        </div>
+
+        <!-- Profile Info -->
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item"><i class="bi bi-envelope me-2 text-primary"></i><strong>Email:</strong> {{ request.user.email }}</li>
+          <li class="list-group-item"><i class="bi bi-phone me-2 text-success"></i><strong>Phone:</strong> {{ request.user.phone|default:"-" }}</li>
+          <li class="list-group-item"><i class="bi bi-gender-ambiguous me-2 text-info"></i><strong>Gender:</strong> {{ request.user.gender|title|default:"-" }}</li>
+          <li class="list-group-item"><i class="bi bi-calendar-heart me-2 text-danger"></i><strong>Birth Date:</strong> {{ request.user.birth_date|date:"F j, Y"|default:"-" }}</li>
+          <li class="list-group-item"><i class="bi bi-geo-alt me-2 text-warning"></i><strong>Location:</strong> {{ request.user.location|default:"-" }}</li>
+          <li class="list-group-item"><i class="bi bi-file-text me-2 text-secondary"></i><strong>Bio:</strong> {{ request.user.bio|default:"-" }}</li>
+        </ul>
+
+        <!-- Buttons -->
+        <div class="card-body text-center">
+          <a href="{% url 'updateprofile' %}" 
+             class="btn btn-lg fw-semibold text-white rounded-pill shadow-sm me-2"
+             style="background: linear-gradient(135deg, #667eea, #764ba2); border: none;">
+            <i class="bi bi-pencil-square me-1"></i> Update Profile
+          </a>
+          <a href="{% url 'change_password' %}" 
+             class="btn btn-lg fw-semibold text-white rounded-pill shadow-sm"
+             style="background: linear-gradient(135deg, #ff758c, #ff7eb3); border: none;">
+            <i class="bi bi-shield-lock me-1"></i> Change Password
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

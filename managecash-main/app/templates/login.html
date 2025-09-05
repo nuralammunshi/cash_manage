@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | YourSite</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    body {
+      background: white;
+      min-height: 100vh;
+    }
+    .login-card {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 1rem;
+    }
+    .form-control {
+      border-radius: 0.75rem;
+    }
+    .btn-login {
+      background: linear-gradient(135deg, #36d1dc, #5b86e5);
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+    .btn-login:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+<div class="d-flex vh-100 justify-content-center align-items-center">
+  <div class="card login-card shadow-lg p-4" style="max-width: 420px; width: 100%;">
+    <h2 class="text-center mb-4 fw-bold text-primary">
+      <i class="bi bi-box-arrow-in-right me-2"></i> Login
+    </h2>
+
+    <!-- Alert Messages -->
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <!-- Login Form -->
+    <form action="" method="POST">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="username" class="form-label fw-semibold">Username</label>
+        <input type="text" class="form-control shadow-sm" id="username" placeholder="Enter your username" name="username" required>
+      </div>
+      <div class="mb-3 position-relative">
+        <label for="password" class="form-label fw-semibold">Password</label>
+        <input type="password" class="form-control shadow-sm" id="password" placeholder="Enter your password" name="password" required>
+        
+      </div>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="remember" id="remember">
+          <label class="form-check-label" for="remember">Remember me</label>
+        </div>
+        <a href="{% url 'signuppage' %}" class="text-decoration-none fw-semibold">Create account</a>
+      </div>
+      <button type="submit" class="btn btn-login w-100 py-2 shadow-sm">Login</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function togglePassword() {
+    const passwordField = document.getElementById("password");
+    const toggleIcon = document.getElementById("toggleIcon");
+    if (passwordField.type === "password") {
+      passwordField.type = "text";
+      toggleIcon.classList.remove("bi-eye-slash");
+      toggleIcon.classList.add("bi-eye");
+    } else {
+      passwordField.type = "password";
+      toggleIcon.classList.remove("bi-eye");
+      toggleIcon.classList.add("bi-eye-slash");
+    }
+  }
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</body>
+</html>

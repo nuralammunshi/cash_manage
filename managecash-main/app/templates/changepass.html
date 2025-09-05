@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center mt-5">
+  <div class="card border-0 shadow-lg rounded-4" style="max-width: 500px; width: 100%; background: #f9fafc;">
+    
+    <!-- Card Header -->
+    <div class="card-header text-white text-center py-3 rounded-top-4"
+         style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+      <h3 class="mb-0 fw-bold"><i class="bi bi-shield-lock me-2"></i> Change Password</h3>
+    </div>
+
+    <!-- Card Body -->
+    <div class="card-body p-4">
+      
+      <!-- Alert Messages -->
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <!-- Password Form -->
+      <form method="POST">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+          <label for="old_password" class="form-label fw-semibold">Old Password</label>
+          <input type="password" class="form-control rounded-3 shadow-sm" 
+                 name="old_password" id="old_password" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="new_password" class="form-label fw-semibold">New Password</label>
+          <input type="password" class="form-control rounded-3 shadow-sm" 
+                 name="new_password" id="new_password" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="confirm_password" class="form-label fw-semibold">Confirm New Password</label>
+          <input type="password" class="form-control rounded-3 shadow-sm" 
+                 name="confirm_password" id="confirm_password" required>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" 
+                  class="btn btn-lg fw-semibold text-white rounded-pill shadow-sm"
+                  style="background: linear-gradient(135deg, #667eea, #764ba2); border: none;">
+            Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
